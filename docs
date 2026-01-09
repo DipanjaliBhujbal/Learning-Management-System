@@ -1,0 +1,263 @@
+# Learning Management System (LMS) Backend
+
+A comprehensive, scalable LMS backend built with Node.js, Express, and MongoDB. Features role-based access control, JWT authentication, and complete course management capabilities.
+
+## 🚀 Features
+
+### 🔐 Authentication & Authorization
+- JWT-based authentication with secure token handling
+- Role-Based Access Control (RBAC) for Admin, Instructor, and Student roles
+- Password hashing with bcryptjs
+- Protected routes with middleware
+
+### 👥 User Management
+- User registration and login
+- Profile management
+- Admin controls for user role assignment
+- User activation/deactivation
+
+### 📚 Course Management
+- Create, read, update, delete courses
+- Course categorization and pricing
+- Publish/unpublish functionality
+- Instructor course ownership
+
+### 📖 Lesson Management
+- Multiple content types (video, PDF, text, assignments)
+- Lesson ordering and organization
+- Content publishing controls
+- Duration tracking
+
+### 🎓 Enrollment System
+- Student course enrollment
+- Progress tracking
+- Lesson completion tracking
+- Enrollment statistics
+
+### 📊 API Documentation
+- Interactive Swagger UI documentation
+- Complete API endpoint documentation
+- Request/response examples
+- Authentication examples
+
+## 🛠️ Tech Stack
+
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB with Mongoose ODM
+- **Authentication**: JWT (JSON Web Tokens)
+- **Security**: bcryptjs, helmet, express-rate-limit
+- **Validation**: express-validator
+- **Documentation**: Swagger/OpenAPI
+- **Environment**: dotenv
+
+## 📦 Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd lms-backend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Set up environment variables:
+```bash
+cp .env.example .env
+```
+
+4. Configure `.env` with your settings:
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://localhost:27017/lms_db
+JWT_SECRET=your_super_secret_jwt_key_here
+JWT_EXPIRE=7d
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+```
+
+5. Start MongoDB (ensure it's running on your system)
+
+6. Run the application:
+```bash
+# Development mode
+npm run dev
+
+# Production mode
+npm start
+```
+
+## 📚 API Documentation
+
+Once the server is running, visit:
+- **API Documentation**: http://localhost:5000/api-docs
+- **Health Check**: http://localhost:5000/api/health
+
+## 🔗 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
+- `GET /api/auth/profile` - Get user profile
+- `PUT /api/auth/profile` - Update profile
+- `PUT /api/auth/change-password` - Change password
+
+### Users (Admin only)
+- `GET /api/users` - Get all users
+- `GET /api/users/stats` - Get user statistics
+- `GET /api/users/:id` - Get user by ID
+- `PUT /api/users/:id/role` - Update user role
+- `PUT /api/users/:id/status` - Toggle user status
+- `DELETE /api/users/:id` - Delete user
+
+### Courses
+- `GET /api/courses` - Get all courses (public)
+- `GET /api/courses/stats` - Get course statistics (admin)
+- `GET /api/courses/my-courses` - Get instructor's courses
+- `GET /api/courses/:id` - Get course by ID
+- `POST /api/courses` - Create course (instructor/admin)
+- `PUT /api/courses/:id` - Update course (instructor/admin)
+- `DELETE /api/courses/:id` - Delete course (instructor/admin)
+- `PUT /api/courses/:id/publish` - Publish/unpublish course
+
+### Lessons
+- `GET /api/lessons` - Get all lessons
+- `GET /api/lessons/course/:courseId` - Get lessons by course
+- `GET /api/lessons/:id` - Get lesson by ID
+- `POST /api/lessons` - Create lesson (instructor/admin)
+- `PUT /api/lessons/:id` - Update lesson (instructor/admin)
+- `DELETE /api/lessons/:id` - Delete lesson (instructor/admin)
+- `PUT /api/lessons/:id/status` - Toggle lesson status
+- `PUT /api/lessons/reorder` - Reorder lessons
+
+### Enrollments
+- `POST /api/enrollments/course/:courseId` - Enroll in course (student)
+- `GET /api/enrollments/my-courses` - Get student's enrollments
+- `GET /api/enrollments/stats` - Get enrollment statistics
+- `GET /api/enrollments/course/:courseId` - Get course enrollments
+- `GET /api/enrollments/:id` - Get enrollment by ID
+- `PUT /api/enrollments/:id/progress` - Update progress
+- `PUT /api/enrollments/:id/current-lesson` - Set current lesson
+- `DELETE /api/enrollments/:id` - Unenroll from course
+
+## 🔐 Authentication
+
+All protected endpoints require a JWT token in the Authorization header:
+```
+Authorization: Bearer <your-jwt-token>
+```
+
+## 🏗️ Project Structure
+
+```
+lms-backend/
+├── src/
+│   ├── config/
+│   │   ├── database.js      # Database connection
+│   │   └── swagger.js       # API documentation config
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── userController.js
+│   │   ├── courseController.js
+│   │   ├── lessonController.js
+│   │   └── enrollmentController.js
+│   ├── middleware/
+│   │   ├── auth.js          # JWT authentication
+│   │   ├── rbac.js          # Role-based access control
+│   │   └── errorHandler.js  # Error handling
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Course.js
+│   │   ├── Lesson.js
+│   │   └── Enrollment.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── users.js
+│   │   ├── courses.js
+│   │   ├── lessons.js
+│   │   └── enrollments.js
+│   ├── services/
+│   ├── utils/
+│   └── validators/
+├── .env.example
+├── .env
+├── package.json
+├── README.md
+└── server.js
+```
+
+## 🎯 Role-Based Access Control
+
+### Admin
+- Full system access
+- User management (create, update roles, delete)
+- View all courses and enrollments
+- System statistics and analytics
+
+### Instructor
+- Create and manage own courses
+- Add and organize lessons
+- View enrollment statistics for own courses
+- Publish/unpublish content
+
+### Student
+- Browse and enroll in courses
+- Track progress
+- View course content
+- Manage enrollments
+
+## 🔒 Security Features
+
+- JWT token authentication
+- Password hashing with bcryptjs
+- Rate limiting to prevent abuse
+- CORS configuration
+- Helmet for security headers
+- Input validation and sanitization
+- Role-based access control
+
+## 🚀 Deployment
+
+### Environment Variables
+Configure these for production:
+- `NODE_ENV=production`
+- `MONGODB_URI` (production database)
+- `JWT_SECRET` (strong secret key)
+- `PORT` (typically 80 or 443 behind reverse proxy)
+
+### Recommended Deployment Platforms
+- **Render**: Easy Node.js deployment
+- **Railway**: Modern deployment platform
+- **AWS EC2**: Full control with scaling
+- **Heroku**: Simple deployment option
+
+## 📈 Performance Optimizations
+
+- MongoDB indexing for fast queries
+- Pagination for large datasets
+- Rate limiting for API protection
+- Efficient error handling
+- Optimized database queries
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the ISC License.
+
+## 🆘 Support
+
+For support and questions:
+- Create an issue in the repository
+- Check the API documentation at `/api-docs`
+- Review the code comments for detailed explanations

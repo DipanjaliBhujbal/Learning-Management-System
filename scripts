@@ -1,0 +1,17 @@
+const express = require('express');
+const path = require('path');
+
+const app = express();
+
+// Simple static file serving test
+app.use('/static', express.static(path.join(__dirname, 'frontend/build/static')));
+
+app.get('/', (req, res) => {
+  res.send('Test server is working');
+});
+
+const PORT = 8001;
+app.listen(PORT, () => {
+  console.log(`Test server running on port ${PORT}`);
+  console.log('CSS file exists:', require('fs').existsSync('frontend/build/static/css/main.235b41e9.css'));
+});

@@ -1,0 +1,12 @@
+module.exports = {
+  testEnvironment: 'node',
+  testMatch: ['**/test/**/*.test.js'],
+  collectCoverageFrom: [
+    'backend/**/*.js',
+    '!backend/**/*.test.js',
+    '!backend/config/**',
+    '!node_modules/**'
+  ],
+  setupFilesAfterEnv: ['<rootDir>/test/setup.js'],
+  testTimeout: 10000
+};

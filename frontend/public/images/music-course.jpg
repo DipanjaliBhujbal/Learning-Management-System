@@ -1,0 +1,16 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="musicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4F46E5;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#musicGradient)"/>
+  <text x="200" y="150" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">Music Production</text>
+  <ellipse cx="160" cy="200" rx="15" ry="25" fill="white" opacity="0.9"/>
+  <ellipse cx="240" cy="200" rx="15" ry="25" fill="white" opacity="0.9"/>
+  <rect x="175" y="80" width="4" height="120" fill="white" opacity="0.9"/>
+  <rect x="221" y="80" width="4" height="120" fill="white" opacity="0.9"/>
+  <rect x="175" y="80" width="50" height="8" fill="white" opacity="0.9"/>
+  <circle cx="200" cy="110" r="12" fill="white" opacity="0.8"/>
+</svg>
